@@ -1,0 +1,14 @@
+html {
+    box-sizing: border-box;
+    font-size: 62.5%; 
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+body{
+    margin: 0;
+    font-family: var(--font);
+    background-color: linear-gradient(180deg, #0b1028,#0f172a);
+    color: var(--text);
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Bancario</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Sistema Bancario Modular</div>
+                </div>
+            </div>
+        </header>
+
+        <section id="auth" class="card">
+            <div class="card-header">
+                <div class="card-title">Acceso</div>
+                <div class="tabs" role="tabpanel" aria-labelledby="tab-login">
+                    <button class="btn tab" id="tab-login" role="tab" aria-controls="panel-login" aria-selected="true">Iniciar</button>
+                    <button class="btn tab" id="tab-register" role="tab" aria-controls="panel-register" aria-selected="false">Registro</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                    <div class="grid grid-2">
+                        <div>
+                            <label for="login-username">Usuario</label>
+                            <input id="login-username" autocomplete="username">
+                        </div>
+                        <div>
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" autocomplete="current-password">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button id="btn-login" class="btn primary">Entrar</button>
+                        <span id="muted attemptsInfo">Intentos restantes: 3</span>
+                    </div>
+                    <div id="loginMsg" class="alert"></div>
+                </div>
+                <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+                    <div class="grid grid-2">
+                        <div>
+                            <label for="reg-username">Usuario</label>
+                            <input id="reg-username" placeholder="Elige tu Usuario">
+                        </div>
+                        <div>
+                            <label for="reg-name">Nombre Completo</label>
+                            <input id="reg-name" placeholder="Nombre y apellido">
+                        </div>
+                        <div>
+                            <label for="reg-id">Documento</label>
+                            <input id="reg-id" placeholder="Numero de Documento">
+                        </div>
+                        <div>
+                            <label for="reg-password">Contraseña</label>
+                            <input id="reg-password" type="password">
+                        </div>
+                        <div>
+                            <label for="reg-initial">Depósito inicial</label>
+                            <input id="reg-initial" type="number" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button id="btn-register" class="btn primary">Crear cuenta</button>
+                    </div>
+                    <div id="regMsg" class="alert"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="card" hidden>
+            <div class="card-header">
+                <div class="card-title">Panel</div>
+                <div class="row">
+                    <span id="welcome" class="muted"></span>
+                    <button id="btn-logout" class="btn ghost">Cerrar Sesión</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="menu">
+                    <button class="btn" data-view="saldo">Consultar saldo</button>
+                    <button class="btn" data-view="consignar">Consignar</button>
+                    <button class="btn" data-view="retirar">Retirar</button>
+                    <button class="btn" data-view="movimientos">Movimientos</button>
+                    <button class="btn" data-view="password">Cambiar Contarseña</button>
+                </div>
+
+                <div id="view"></div>
+            </div>
+        </section>
+        <footer class="footer muted container">
+            <p>Todos los derechos reservados</p>
+        </footer>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+.card{
+    background: linear-gradient(180deg, #0b1220 0%, #0e172d 100%);
+    border: .1rem solid var(--border);
+    border-radius: 1.2rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .35);
+
+    &-header{
+        padding: 1.8rem 2rem;
+        border-bottom: .1rem solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &-title{
+        font-size: 3rem;
+        letter-spacing: .3rem;
+    }
+
+    &-content{
+        padding: 2rem;
+    }
+}
+
+.badge{
+    font-size: 1.5rem;
+    color: #0b1220;
+    background: var(--accent);
+    padding: .25rem .5rem;
+    border-radius: 99.9rem;
+}
+
+.btn{
+    appearance: none;
+    cursor: pointer;
+    border: .1rem solid var(--border);
+    background: #0c1627;
+    color: var(--text);
+    padding: 1.2rem 1.6rem;
+    border-radius: 1.2rem;
+    transition: .2s;
+    font-weight: 600;
+    font-size: 1.3rem;
+
+    &:hover{
+        transform: translate(-.1rem);
+        border-color: var(--accent);
+    }
+    &.primary{
+        background: linear-gradient(90deg, #c218c2,#673ab7);
+        color: #000000;
+        border: none;
+    }
+
+    &.danger{
+        background: linear-gradient(90deg, #f87171, #ef4444);
+        color: #240404;
+        border: none;
+    }
+
+    &.ghost{
+        background: transparent;
+    }
+}
+.tabs{
+    display: flex;
+    gap: .8rem;
+
+    .tab{
+        flex: 1;
+
+        &[aria-selected="true"]{
+            outline: .2rem solid var(--accent);
+        }
+    }
+}
+
+.menu{
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+
+    .btn{
+        flex: 1;
+    }
+}

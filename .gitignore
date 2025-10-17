@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Archivos de compilación Sass
+*.css.map
+
+# Carpetas de build o dist
+dist/
+build/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de VSCode
+.vscode/

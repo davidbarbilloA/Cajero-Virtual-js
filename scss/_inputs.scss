@@ -1,0 +1,14 @@
+input,select{
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    background: #0b1220;
+    border: .1rem solid var(--border);
+    border-radius: 1.2rem;
+    color: var(--text);
+    outline: none;
+
+    &:focus{
+        border-color: var(--accent);
+        box-shadow: 0 0 0.3rem rgba(34 , 211, 238, .15);
+    }
+}
