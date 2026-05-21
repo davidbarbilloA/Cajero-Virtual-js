@@ -4,13 +4,13 @@ Aplicación web que simula un cajero virtual con gestión de usuarios, cuentas b
 
 ---
 
-## 👥 Autores
+## Autores
 
 * **Christian David Barbillo Agudelo**
 
 ---
 
-## 📝 Descripción: ¿Qué es y para qué es?
+## Descripción: ¿Qué es y para qué es?
 
 El **Cajero Virtual** es un sistema bancario de simulación que permite gestionar operaciones financieras básicas a través de una interfaz web moderna. El sistema cuenta con dos tipos de usuarios:
 
@@ -21,7 +21,7 @@ Los datos se persisten en el `localStorage` del navegador, por lo que no requier
 
 ---
 
-## 🚀 Ejecución: ¿Cómo lo hago funcionar?
+## Ejecución: ¿Cómo lo hago funcionar?
 
 ### Prerrequisitos
 
@@ -76,7 +76,7 @@ El sistema inicializa automáticamente los siguientes usuarios de prueba:
 
 ---
 
-## 🏛️ Arquitectura: ¿Cómo está hecho?
+## Arquitectura: ¿Cómo está hecho?
 
 El proyecto sigue una arquitectura **modular por capas**, separando la lógica de negocio, los servicios de datos y la interfaz de usuario.
 
