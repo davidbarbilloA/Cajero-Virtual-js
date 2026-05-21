@@ -2,13 +2,14 @@ import CuentaAhorros from './CuentaAhorros.js';
 import CuentaCorriente from './CuentaCorriente.js';
 
 export default class Cliente {
-  constructor({ usuario, contrasena, nombre = '', apellido = '', direccion = '', numeroIdentificacion = '' }) {
+  constructor({ usuario, contrasena, nombre = '', apellido = '', direccion = '', numeroIdentificacion = '', rol = 'cliente' }) {
     this.usuario = String(usuario);
     this.contrasena = String(contrasena);
     this.nombre = nombre || '';
     this.apellido = apellido || '';
     this.direccion = direccion || '';
     this.numeroIdentificacion = numeroIdentificacion || '';
+    this.rol = rol || 'cliente';
     this.cuentas = [];
   }
 
@@ -67,6 +68,7 @@ export default class Cliente {
       apellido: this.apellido,
       direccion: this.direccion,
       numeroIdentificacion: this.numeroIdentificacion,
+      rol: this.rol,
       cuentas: this.cuentas.map(c => c.toJSON())
     };
   }
@@ -78,15 +80,16 @@ export default class Cliente {
       nombre: obj.nombre,
       apellido: obj.apellido,
       direccion: obj.direccion,
-      numeroIdentificacion: obj.numeroIdentificacion
+      numeroIdentificacion: obj.numeroIdentificacion,
+      rol: obj.rol || 'cliente'
     });
-    (obj.cuentas || []).forEach(c => {
+    cliente.cuentas = (obj.cuentas || []).map(c => {
       if (c.tipo === 'Corriente') {
-        const CuentaCorriente = require ? require('./CuentaCorriente.js') : null;
+        return CuentaCorriente.fromPlain(c);
+      } else {
+        return CuentaAhorros.fromPlain(c);
       }
     });
-    
-    cliente.cuentas = (obj.cuentas || []).map(c => Object.assign({}, c));
     return cliente;
   }
 }

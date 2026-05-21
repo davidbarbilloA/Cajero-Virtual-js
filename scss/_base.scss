@@ -9,6 +9,8 @@ html {
 body{
     margin: 0;
     font-family: var(--font);
-    background-color: linear-gradient(180deg, #0b1028,#0f172a);
+    background: var(--bg-gradient);
+    min-height: 100vh;
     color: var(--text);
+    background-attachment: fixed;
 }

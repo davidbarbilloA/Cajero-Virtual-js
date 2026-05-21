@@ -9,7 +9,63 @@ export default class BankService {
   static MAX_LOGIN_ATTEMPTS = 3;
 
   static hydrateAll() {
-    const plain = Storage.loadAllPlain();
+    let plain = Storage.loadAllPlain();
+    if (!plain) {
+      plain = {};
+    }
+    let updated = false;
+
+    if (!plain["admin"]) {
+      plain["admin"] = {
+        usuario: "admin",
+        contrasena: "admin",
+        nombre: "Administrador",
+        apellido: "Sistema",
+        direccion: "Sede Central",
+        numeroIdentificacion: "00000000",
+        rol: "admin",
+        cuentas: [],
+        attempts: 0,
+        lockedUntil: 0
+      };
+      updated = true;
+    }
+
+    if (!plain["user"]) {
+      plain["user"] = {
+        usuario: "user",
+        contrasena: "1234",
+        nombre: "Juan",
+        apellido: "Pérez",
+        direccion: "Calle Falsa 123",
+        numeroIdentificacion: "10203040",
+        rol: "cliente",
+        cuentas: [
+          {
+            numeroCuenta: "987654",
+            saldo: 1500000,
+            tipo: "Ahorros",
+            movimientos: [
+              {
+                type: "Consignación inicial",
+                amount: 1500000,
+                date: new Date().toISOString(),
+                balanceAfter: 1500000,
+                desc: "Apertura de cuenta"
+              }
+            ]
+          }
+        ],
+        attempts: 0,
+        lockedUntil: 0
+      };
+      updated = true;
+    }
+
+    if (updated) {
+      Storage.saveAllPlain(plain);
+    }
+
     const clients = {};
     for (const u in plain) {
       const p = plain[u];
@@ -19,7 +75,8 @@ export default class BankService {
         nombre: p.nombre,
         apellido: p.apellido,
         direccion: p.direccion,
-        numeroIdentificacion: p.numeroIdentificacion
+        numeroIdentificacion: p.numeroIdentificacion,
+        rol: p.rol || 'cliente'
       });
 
       c.cuentas = (p.cuentas || []).map(cplain => {
@@ -71,7 +128,7 @@ export default class BankService {
   }
 
   // --- Reg usuario nuevo
-  static registerUser({ username, name, doc, pass, initial, tipo = 'Ahorros' }) {
+  static registerUser({ username, name, doc, pass, initial, tipo = 'Ahorros', rol = 'cliente' }) {
     if (!username || !name || !doc || !pass) throw new Error('Faltan campos.');
     const clients = this.hydrateAll();
     if (clients[username]) throw new Error('Usuario ya existe.');
@@ -82,7 +139,8 @@ export default class BankService {
       nombre: name,
       apellido: '',
       direccion: '',
-      numeroIdentificacion: doc
+      numeroIdentificacion: doc,
+      rol: rol
     });
 
     const accNum = this.generateAccountNumber();
@@ -112,7 +170,7 @@ export default class BankService {
 
     clients[username] = cliente;
     this.persistAll(clients);
-    return true;
+    return { tipo: cuenta.tipo, accountNumber: cuenta.numeroCuenta };
   }
 
   // log in
@@ -279,5 +337,43 @@ export default class BankService {
 
   static getSession() {
     return Storage.getSessionPlain();
+  }
+
+  static getAllUsers() {
+    const clients = this.hydrateAll();
+    return Object.values(clients);
+  }
+
+  static adminUpdatePassword(username, newPass) {
+    if (!newPass || newPass.length < 4) throw new Error('La contraseña debe tener 4+ caracteres');
+    const clients = this.hydrateAll();
+    const client = clients[username];
+    if (!client) throw new Error('Usuario no encontrado');
+    client.contrasena = newPass;
+    this.persistAll(clients);
+    return true;
+  }
+
+  static adminUpdateBalance(username, numeroCuenta, newBalance) {
+    const bal = Number(newBalance);
+    if (!Number.isFinite(bal) || bal < 0) throw new Error('Monto de saldo inválido');
+    const clients = this.hydrateAll();
+    const client = clients[username];
+    if (!client) throw new Error('Usuario no encontrado');
+    const cuenta = client.obtenerCuentaPorNumero(numeroCuenta);
+    if (!cuenta) throw new Error('Cuenta no encontrada');
+    
+    const diff = bal - cuenta.saldo;
+    cuenta.saldo = Math.round(bal * 100) / 100;
+    cuenta.movimientos.push({
+      type: 'Ajuste de saldo (Admin)',
+      amount: Math.abs(diff),
+      date: new Date().toISOString(),
+      balanceAfter: cuenta.saldo,
+      desc: `Ajuste administrativo (${diff >= 0 ? '+' : '-'})`
+    });
+    
+    this.persistAll(clients);
+    return cuenta.saldo;
   }
 }

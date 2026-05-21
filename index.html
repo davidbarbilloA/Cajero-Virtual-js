@@ -22,64 +22,32 @@
 
         <section id="auth" class="card">
             <div class="card-header">
-                <div class="card-title">Acceso</div>
-                <div class="tabs" role="tabpanel" aria-labelledby="tab-login">
-                    <button class="btn tab" id="tab-login" role="tab" aria-controls="panel-login" aria-selected="true">Iniciar</button>
-                    <button class="btn tab" id="tab-register" role="tab" aria-controls="panel-register" aria-selected="false">Registro</button>
-                </div>
+                <div class="card-title">Acceso al Sistema</div>
             </div>
             <div class="card-content">
-                <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                <div id="panel-login">
                     <div class="grid grid-2">
                         <div>
                             <label for="login-username">Usuario</label>
-                            <input id="login-username" autocomplete="username">
+                            <input id="login-username" placeholder="Ingrese su usuario" autocomplete="username">
                         </div>
                         <div>
                             <label for="login-password">Contraseña</label>
-                            <input type="password" id="login-password" autocomplete="current-password">
+                            <input type="password" id="login-password" placeholder="••••" autocomplete="current-password">
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" style="margin-top: 1.6rem;">
                         <button id="btn-login" class="btn primary">Entrar</button>
-                        <span id="muted attemptsInfo">Intentos restantes: 3</span>
+                        <span id="attemptsInfo" class="muted">Intentos restantes: 3</span>
                     </div>
                     <div id="loginMsg" class="alert"></div>
-                </div>
-                <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
-                    <div class="grid grid-2">
-                        <div>
-                            <label for="reg-username">Usuario</label>
-                            <input id="reg-username" placeholder="Elige tu Usuario">
-                        </div>
-                        <div>
-                            <label for="reg-name">Nombre Completo</label>
-                            <input id="reg-name" placeholder="Nombre y apellido">
-                        </div>
-                        <div>
-                            <label for="reg-id">Documento</label>
-                            <input id="reg-id" placeholder="Numero de Documento">
-                        </div>
-                        <div>
-                            <label for="reg-password">Contraseña</label>
-                            <input id="reg-password" type="password">
-                        </div>
-                        <div>
-                            <label for="reg-initial">Depósito inicial</label>
-                            <input id="reg-initial" type="number" min="0" step="0.01" placeholder="0.00">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <button id="btn-register" class="btn primary">Crear cuenta</button>
-                    </div>
-                    <div id="regMsg" class="alert"></div>
                 </div>
             </div>
         </section>
 
         <section id="dashboard" class="card" hidden>
             <div class="card-header">
-                <div class="card-title">Panel</div>
+                <div class="card-title">Panel de Cliente</div>
                 <div class="row">
                     <span id="welcome" class="muted"></span>
                     <button id="btn-logout" class="btn ghost">Cerrar Sesión</button>
@@ -91,14 +59,33 @@
                     <button class="btn" data-view="consignar">Consignar</button>
                     <button class="btn" data-view="retirar">Retirar</button>
                     <button class="btn" data-view="movimientos">Movimientos</button>
-                    <button class="btn" data-view="password">Cambiar Contarseña</button>
+                    <button class="btn" data-view="password">Cambiar Contraseña</button>
                 </div>
 
                 <div id="view"></div>
             </div>
         </section>
+
+        <section id="admin-dashboard" class="card" hidden>
+            <div class="card-header">
+                <div class="card-title">Panel Administrativo</div>
+                <div class="row">
+                    <span id="admin-welcome" class="muted"></span>
+                    <button id="btn-admin-logout" class="btn ghost">Cerrar Sesión</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="menu">
+                    <button class="btn" data-admin-view="users">Gestionar Usuarios</button>
+                    <button class="btn" data-admin-view="create">Crear Usuario</button>
+                </div>
+
+                <div id="admin-view"></div>
+            </div>
+        </section>
+
         <footer class="footer muted container">
-            <p>Todos los derechos reservados</p>
+            <p>© 2026 Christian David Barbillo Agudelo. Todos los derechos reservados.</p>
         </footer>
     </div>
     <script type="module" src="js/main.js"></script>
