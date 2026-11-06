@@ -70,7 +70,7 @@ cd Cajero-Virtual-js
 
 ### 2. Instalar dependencias
 
-**Requisitos:** Node.js 16+
+**Requisitos:** Node.js 18+
 
 ```bash
 npm install
@@ -89,7 +89,7 @@ App disponible en: `http://localhost:5173`
 | Comando | Descripción |
 |---------|-------------|
 | `npm run dev` | Servidor de desarrollo con Vite |
-| `npm run sass` | Compilación de estilos Sass (opcional) |
+| `npm run sass` | Compila Sass en modo observación, de `scss/` a `css/` (opcional) |
 
 ## Usuarios de prueba
 
@@ -98,7 +98,7 @@ App disponible en: `http://localhost:5173`
 | `admin` | `admin` | Administrador |
 | `user` | `1234` | Cliente |
 
-> El cliente `user` se inicializa con una cuenta de ahorros con saldo de **$1.500.000 COP**.
+> El cliente `user` se inicializa con una cuenta de ahorros con saldo de **$1.500.000 COP**. Es un proyecto de demostración: las contraseñas se guardan sin cifrar en el navegador, así que no lo uses con datos reales.
 
 ## Arquitectura por capas
 
